@@ -185,8 +185,8 @@ async function iniciarDiario() {
     const {email}=await apiDiario('sessao');
     const conta=el('contaDiario');
     conta.textContent='Sair';
-    conta.href='/signout-with-chatgpt?return_to=%2F';
-    el('identidadeDiario').textContent=email ? 'Conta conectada · '+email : 'Conta ChatGPT conectada';
+    conta.href='/cdn-cgi/access/logout';
+    el('identidadeDiario').textContent=email ? 'Conta conectada · '+email : 'Conta conectada';
     const hoje=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     await abrirDia(hoje);
     try { await atualizarHistorico(); } catch { estadoDiario.textContent+=' Não foi possível carregar a lista de dias salvos.'; }

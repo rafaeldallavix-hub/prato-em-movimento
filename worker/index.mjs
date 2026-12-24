@@ -15,11 +15,12 @@ function dadosValidos(d) {
     faixa(d.peso,20,400);
 }
 
-async function diario(req,env,url) {
-  const usuario=req.headers.get('oai-authenticated-user-id');
-  if(!usuario) return json({erro:'Entre com sua conta ChatGPT para usar o diário.'},401);
+async function diario(req,env,url,ctx) {
+  const identidade=await ctx.access?.getIdentity();
+  const usuario=identidade?.email?.trim().toLowerCase();
+  if(!usuario) return json({erro:'Entre com seu e-mail para usar o diário.'},401);
   if(url.pathname==='/api/sessao' && req.method==='GET') {
-    return json({email:req.headers.get('oai-authenticated-user-email')});
+    return json({email:identidade.email});
   }
   if(url.pathname==='/api/diario' && req.method==='GET') {
     const {results}=await env.DB.prepare(
@@ -56,10 +57,10 @@ async function diario(req,env,url) {
 }
 
 export default {
-  async fetch(req,env) {
+  async fetch(req,env,ctx) {
     const url=new URL(req.url);
     if(url.pathname.startsWith('/api/')) {
-      try { return await diario(req,env,url); }
+      try { return await diario(req,env,url,ctx); }
       catch { return json({erro:'O diário está temporariamente indisponível.'},503); }
     }
     const asset=Object.hasOwn(assets,url.pathname) ? assets[url.pathname] : null;
