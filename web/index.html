@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102c24">
+<title>Prato em Movimento</title>
+<meta name="description" content="Compare as calorias da sua refeição com o gasto estimado em atividades físicas.">
+<style>
+:root{--dark:#102c24;--ink:#142e27;--muted:#53675f;--line:#dce6dc;--lime:#d7f784;--sheet:#f4f7ef;--white:#fff;--green:#23644e;font-family:"Inter",system-ui,sans-serif;color:var(--ink);background:var(--sheet)}
+*{box-sizing:border-box}body{margin:0}a{color:inherit}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #558b46;outline-offset:3px}[hidden]{display:none!important}
+.wrap{width:min(1120px,calc(100% - 44px));margin:auto}.hero{background:var(--dark);color:white;padding-bottom:48px}.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;border-bottom:1px solid #ffffff30}.brand{font-weight:750;text-decoration:none;display:flex;align-items:center;gap:10px}.brand i{background:var(--lime);color:var(--dark);border-radius:11px;width:34px;height:34px;display:grid;place-items:center;font-style:normal}.nav>a:last-child{color:#e3f0df;font-size:.9rem}.intro{display:grid;grid-template-columns:1fr 300px;align-items:center;gap:35px;padding-top:38px}h1{font-size:clamp(2.65rem,6vw,5rem);letter-spacing:-.075em;line-height:.98;margin:0;font-weight:800}h1 span{color:var(--lime)}.intro p{max-width:510px;color:#dbe8df;line-height:1.6;margin:18px 0 0}.total{padding:24px;border-radius:23px;background:var(--lime);color:var(--dark);display:grid;gap:6px}.total>span{font-weight:700}.total strong{font-size:clamp(2.5rem,5vw,3.8rem);letter-spacing:-.08em;line-height:1.05;overflow-wrap:anywhere}.total small{font-size:.88rem;color:#37513b}.total em{font-style:normal;font-size:1rem;letter-spacing:0}
+main{padding:28px 0 36px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:24px;min-width:0}.heading{display:flex;align-items:center;gap:12px;margin-bottom:17px}.glyph{background:#e9f2df;color:var(--green);font-size:1.15rem;border-radius:12px;padding:8px 10px}h2{margin:0;font-size:1.42rem;letter-spacing:-.035em}.desc,.meta,.empty{color:var(--muted);font-size:.875rem;line-height:1.45}.heading .desc{margin:3px 0 0}label{display:grid;gap:6px;font-size:.875rem;font-weight:650}input,select{width:100%;min-width:0;border:1px solid #bdccc2;background:#fcfdfa;border-radius:10px;min-height:43px;color:var(--ink);padding:8px 10px}select{appearance:none;padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,#466456 50%),linear-gradient(135deg,#466456 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat}.fields{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;margin:12px 0}.results{border:1px solid var(--line);border-radius:12px;max-height:225px;overflow:auto}.option,.entry,.activity{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.option{width:100%;text-align:left;border:0;background:white;color:var(--ink);min-height:44px}.option:hover,.option[aria-pressed=true]{background:#edf5e3}.option+.option,.entry+.entry,.activity+.activity{border-top:1px solid var(--line)}.option small{white-space:nowrap;color:var(--muted);font-size:.77rem}.portion{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,115px) auto;gap:9px;align-items:end;margin-top:12px}.portion p{margin:0;align-self:center;font-size:.88rem;font-weight:650;overflow-wrap:anywhere}.primary{min-height:43px;border:0;border-radius:10px;padding:9px 13px;color:white;background:var(--green);font-weight:700}.primary:disabled{opacity:.55;cursor:default}.sub{display:flex;align-items:center;justify-content:space-between;margin-top:21px;padding-top:15px;border-top:1px solid var(--line);gap:9px}.sub h3{margin:0;font-size:1rem}.link{border:0;background:transparent;color:var(--green);text-decoration:underline;padding:5px 0;font-size:.86rem}.entry{padding-inline:0}.entry span,.activity span{display:block}.entry span.meta,.activity span.meta{margin-top:3px}.entry aside{display:flex;align-items:center;gap:9px;white-space:nowrap}.remove{border:1px solid var(--line);border-radius:8px;background:#f4f7ef;color:var(--ink);width:36px;height:36px;font-size:1.15rem}.activity{background:#f8faf5;padding:12px}.activity:first-child{border-radius:12px 12px 0 0}.activity:last-child{border-radius:0 0 12px 12px}.activity strong:last-child{text-align:right;color:var(--green);font-size:1.02rem;white-space:nowrap}.custom summary{cursor:pointer;font-size:.875rem;color:var(--green);font-weight:650;margin-top:14px}.custom form{margin-top:9px}.custom button{margin-top:9px}.notice{font-size:.875rem;line-height:1.55;color:var(--muted);margin:15px 0 0}.method{margin-top:20px;padding:19px 24px;border-radius:17px;border:1px solid var(--line);line-height:1.6;font-size:.875rem;color:var(--muted)}.method summary{cursor:pointer;color:var(--ink);font-weight:750}.method p:last-child{margin-bottom:0}.error{color:#963d27;font-size:.86rem;margin:8px 0 0}.step-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:12px 0}.step-summary div{padding:10px;background:#edf5e3;border-radius:10px}.step-summary span{display:block;font-size:.875rem;color:var(--muted)}.step-summary strong{display:block;margin-top:4px}.mode{margin:12px 0 8px}.protein{margin-top:20px}.protein progress{display:block;width:100%;height:14px;accent-color:var(--green);margin-top:10px}.protein .step-summary{margin-bottom:6px}.diario{margin-bottom:20px}.nav .links{display:flex;gap:12px;flex-wrap:wrap}.diario fieldset{border:0;margin:0;padding:0;min-width:0}.diario .primary{margin-top:10px}.menu{margin-top:20px}.menu details{padding:12px 0;border-top:1px solid var(--line)}.menu summary{cursor:pointer;font-weight:700}.menu ul{padding-left:20px;line-height:1.6}.count{margin:5px 0 8px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:820px){.layout{grid-template-columns:1fr}.intro{grid-template-columns:1fr 230px}.wrap{width:min(100% - 28px,650px)}}@media(max-width:525px){.intro{grid-template-columns:1fr;gap:20px;padding-top:27px}.hero{padding-bottom:23px}.total{padding:17px}.panel{padding:17px}.portion{grid-template-columns:1fr auto}.portion p{grid-column:1/-1}.nav{padding:13px 0}.nav>a:last-child{font-size:.8rem}}
+</style>
+<script defer src="alimentos.js"></script>
+<script defer src="app.js"></script>
+<script defer src="diario.js"></script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="nav"><a class="brand" href="./"><i aria-hidden="true">◒</i> Prato em Movimento</a><div class="links"><a href="#diario">Diário</a><a href="#cardapio">Cardápio</a><a id="contaDiario" href="/signin-with-chatgpt?return_to=%2F" target="_top">Entrar</a></div></nav>
+<div class="intro"><div><h1>Calorias em<br><span>movimento.</span></h1><p>Monte sua refeição e compare sua energia com o tempo estimado de caminhada, corrida, bicicleta e outras atividades.</p></div>
+<div class="total" aria-live="polite"><span>Energia da refeição</span><strong><b id="total">0</b> <em>kcal</em></strong><small id="resumo">Nenhum alimento adicionado</small></div></div>
+</div></header>
+<main class="wrap">
+<section class="panel diario" id="diario" aria-labelledby="tituloDiario">
+<div class="heading"><div><h2 id="tituloDiario">Diário de alimentação e atividade</h2><p class="desc" id="identidadeDiario">Entre com sua conta ChatGPT para acessar seus registros.</p></div></div>
+<div class="fields"><label>Data do diário<input id="diaDiario" type="date" disabled></label><label>Dias salvos<select id="historicoDiario" disabled><option value="">Escolha uma data</option></select></label></div>
+<p class="desc">Adicione os alimentos em Minha refeição. Registre aqui os passos do dia e os exercícios que você fez.</p>
+<fieldset id="camposDiario" disabled>
+<label>Passos do dia<input id="passosDia" type="number" min="0" max="100000" step="1" inputmode="numeric" placeholder="Ex.: 7000"></label>
+<form id="formTreino">
+<div class="fields"><label>Exercício realizado<select id="atividadeDia" required></select></label><label>Duração (min)<input id="duracaoDia" type="number" min="1" max="1440" step="1" required></label></div>
+<label id="campoExercicioLivre" hidden>Nome do exercício<input id="exercicioLivre" maxlength="100"></label>
+<button class="primary">Adicionar exercício</button>
+</form>
+<div id="treinosDia"></div>
+<button type="button" class="primary" id="salvarDiario">Salvar dia</button>
+</fieldset>
+<p class="notice" id="estadoDiario" role="status"></p>
+</section>
+<div class="layout">
+<section class="panel">
+<div class="heading"><span class="glyph" aria-hidden="true">◉</span><div><h2>Minha refeição</h2><p class="desc">Busque pelo alimento e pelo modo de preparo.</p></div></div>
+<div class="fields"><label>Buscar alimento<input id="busca" type="search" placeholder="Ex.: arroz cozido" autocomplete="off"></label><label>Categoria<select id="categoria"><option value="">Todas</option></select></label></div>
+<p id="contagem" class="meta count" aria-live="polite"></p><div id="resultados" class="results" aria-label="Alimentos encontrados"></div>
+<form id="porcao" class="portion"><p id="escolhido">Selecione um alimento</p><label>Porção (g)<input id="gramas" type="number" min="0.1" max="10000" step="any" value="100" required></label><button id="adicionar" class="primary" disabled>Adicionar</button></form>
+<p class="error" id="erro" role="status" hidden></p>
+<details class="custom"><summary>Adicionar alimento pelo rótulo</summary><form id="rotulo">
+<label>Nome do alimento<input id="nome" required maxlength="100"></label>
+<div class="fields"><label>Energia do rótulo (kcal)<input id="kcalRotulo" type="number" min="0" max="10000" step="any" required></label><label>Porção de referência (g ou ml)<input id="refRotulo" type="number" min="0.1" max="10000" step="any" required></label></div>
+<label>Proteína na porção de referência (g, opcional)<input id="protRotulo" type="number" min="0" max="10000" step="any"></label><label>Quantidade consumida (mesma unidade)<input id="qtdRotulo" type="number" min="0.1" max="10000" step="any" required></label><button class="primary">Adicionar do rótulo</button></form></details>
+<div class="sub"><h3>Alimentos adicionados</h3><button class="link" id="limpar" hidden>Limpar refeição</button></div>
+<div id="refeicao"></div>
+</section>
+<section class="panel">
+<div class="heading"><span class="glyph" aria-hidden="true">↟</span><div><h2>Comparar exercícios</h2><p class="desc">Tempo estimado para um gasto energético equivalente.</p></div></div>
+<div class="fields"><label>Seu peso (kg)<input id="peso" type="number" min="20" max="400" step="any" value="70" required></label><label>Tipo de atividade<select id="tipo"><option value="">Todas</option></select></label></div>
+<p id="statusPeso" class="meta count" aria-live="polite">Peso inicial de referência: 70 kg.</p>
+<label>Média diária de passos (opcional)<input id="passos" type="number" min="0" max="100000" step="1" inputmode="numeric" placeholder="Ex.: 7000" aria-describedby="ajudaPassos"></label>
+<p id="ajudaPassos" class="notice">Use a média do celular ou relógio. Se quiser comparar um treino já incluído nesses passos, desconte os passos desse treino antes de informar a média.</p>
+<div class="step-summary" id="resumoPassos" aria-live="polite" hidden>
+<div><span>Gasto ativo dos passos por dia</span><strong id="gastoPassos"></strong></div>
+<div><span>Diferença até o valor da refeição</span><strong id="diferencaPassos"></strong></div>
+</div>
+<p id="modoComparacao" class="meta mode" aria-live="polite"></p>
+<div id="atividades"></div>
+<p class="notice">O gasto real varia com o ritmo, a técnica e o esforço. Os tempos são estimativas educativas.</p>
+</section>
+</div>
+<section class="panel protein" aria-labelledby="tituloProteina">
+<div class="heading"><div><h2 id="tituloProteina">Meta diária de proteína</h2><p class="desc">A meta usa o mesmo peso informado em Comparar exercícios. Adicione os alimentos do dia para acompanhar quanto falta.</p></div></div>
+<div class="fields">
+<label>Perfil de referência<select id="perfilProteina">
+<option value="0.8">Adulto saudável · 0,8 g/kg</option>
+<option value="1.4">Treino regular · 1,4 g/kg</option>
+<option value="1.6">Treino de força · 1,6 g/kg</option>
+<option value="2">Treino regular · limite superior da faixa de referência, 2,0 g/kg</option>
+<option value="personalizado">Meta definida por você (g/dia)</option>
+</select></label>
+<label id="campoMetaProteina" hidden>Meta personalizada (g/dia)<input id="metaProteina" type="number" min="1" max="1000" step="any" placeholder="Ex.: 120"></label>
+</div>
+<div class="step-summary" aria-live="polite">
+<div><span>Meta diária</span><strong id="alvoProteina">—</strong></div>
+<div><span>Proteína registrada</span><strong id="consumoProteina">0 g</strong></div>
+<div><span>Quanto falta para a meta</span><strong id="faltaProteina">—</strong></div>
+</div>
+<progress id="progressoProteina" max="100" value="0" aria-label="Progresso da meta diária de proteína"></progress>
+<p id="avisoProteina" class="notice" aria-live="polite"></p>
+</section>
+<section class="panel menu" id="cardapio"><div class="heading"><div><h2>Sugestões de alimentação para a semana</h2><p class="desc">Quatro ideias por dia para variar frutas, verduras, legumes, feijões e fontes de proteína.</p></div></div><div id="diasCardapio"></div><p class="notice">Ideias de refeições para adaptar à sua rotina e aos alimentos da estação. <a href="https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed_9reimpr.pdf" target="_blank" rel="noopener">Guia Alimentar para a População Brasileira</a></p></section>
+<details id="fontes" class="method"><summary>Fontes e método</summary>
+<p>Alimentos da <a href="https://nepa.unicamp.br/wp-content/uploads/sites/27/2023/10/taco_4_edicao_ampliada_e_revisada.pdf" target="_blank" rel="noopener">Tabela Brasileira de Composição de Alimentos (TACO), NEPA/Unicamp, 4ª edição</a>. A energia refere-se a 100 g da parte comestível e é ajustada à porção informada. Use o rótulo para marcas, receitas próprias e itens sem valor energético publicado.</p>
+<p>Intensidades de referência do <a href="https://pacompendium.com/" target="_blank" rel="noopener">2024 Adult Compendium of Physical Activities</a>. Na comparação sem passos, o gasto durante a atividade inclui o gasto de repouso. A fórmula aproximada usa MET × peso (kg) ÷ 60 para estimar kcal/min. O tempo corresponde às kcal da refeição divididas pelo gasto por minuto. Cada linha representa uma atividade realizada separadamente.</p>
+<p>Com a média de passos preenchida, a estimativa converte os passos em minutos usando <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6337834/" target="_blank" rel="noopener">100 passos/min e 3 METs como referência</a>. Para comparar passos e exercícios adicionais, o site usa gasto ativo, calculado como (MET − 1) × peso ÷ 60 em kcal/min. A diferença é limitada a zero quando a estimativa dos passos já alcança as kcal da refeição.</p>
+<p>Os passos representam apenas parte do gasto diário. O gasto total do dia também inclui o metabolismo de repouso, a digestão e atividades que o contador de passos não registra. A comparação usa apenas os alimentos adicionados à refeição.</p>
+<p>A meta de proteína é uma referência para adultos saudáveis. A <a href="https://www.nationalacademies.org/cdn/materials/9fba0d30-b2c0-4294-bbe2-3cd3146c4f1f#page=6" target="_blank" rel="noopener">referência geral é 0,8 g/kg/dia</a>. Para adultos saudáveis que treinam, os perfis são exemplos dentro da <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/" target="_blank" rel="noopener">faixa de 1,4 a 2,0 g/kg/dia da ISSN</a>. A proteína dos alimentos é calculada pela TACO ou pelos dados do rótulo. Se você já tem uma meta definida, selecione a opção personalizada.</p>
+</details>
+</main>
+</body></html>
